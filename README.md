@@ -98,7 +98,3 @@ Se a gravação falhar, o motivo aparece na janela do programa. O registro compl
 ## Contribuindo
 
 Sugestões, relatos de erro e *pull requests* são bem-vindos. Ao relatar um erro, informe a versão do Windows, a placa de vídeo e o jogo usado.
-
-## Licença
-
-Defina aqui a licença do projeto. Se for usar uma licença do tipo MIT, adicione também um arquivo `LICENSE` ao repositório.
