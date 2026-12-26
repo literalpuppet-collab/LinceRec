@@ -2,14 +2,14 @@
   <img src="logo.png" alt="Logo do LinceRec" width="120">
 </p>
 
-<h1 align="center">LinceRec <sub>v1.6 beta</sub></h1>
+<h1 align="center">LinceRec <sub>v1.9.5 Beta</sub></h1>
 
 <p align="center">
   Gravador de tela leve para Windows, feito em Python e pensado para jogos.<br>
   Com contador de FPS, gravação de áudio, sem limite de tempo e com o FPS do jogo acompanhado de perto.
 </p>
 
-> ⚠️ **Versão beta (v1.6).** Ainda em testes: pode haver bugs. Se encontrar algum, abra uma *issue*.
+> ⚠️ **Versão Beta (v1.9.5).** Ainda em testes: pode haver bugs. Se encontrar algum, abra uma *issue*.
 
 ## O que é
 
@@ -27,6 +27,11 @@ O LinceRec é um gravador de tela inspirado no Fraps. Ele foi feito para computa
 - 🔊 **Gravação de áudio:** som do sistema, microfone ou os dois juntos, direto no vídeo. Também há o modo **Somente áudio** (arquivo `.m4a`).
 - 🔀 **Alt+Tab sem dor de cabeça:** escolha o que acontece com a janela gravada quando você troca de janela: **congelar a imagem** (o vídeo segura o último quadro) ou **continuar em segundo plano**. Dá para trocar a opção até durante a gravação.
 - 🎯 **Áudio sincronizado:** cada quadro do vídeo e cada trecho de áudio são marcados com a hora real do computador, e o programa corrige a pequena diferença de relógio da placa de som em gravações longas. Há também um **ajuste manual em milissegundos**.
+- ⚙️ **Tela principal simples:** além de **Gravar** e **Configurações**, só as três opções de todo dia: **o que gravar**, **áudio** e **FPS máximo**. O resto fica no menu de configurações, em abas.
+- 💧 **Marca d'água personalizada:** por padrão, a logo do LinceRec com baixa opacidade. Dá para trocar por qualquer imagem, escolher posição, tamanho e opacidade, e desligar. O tamanho mostra **quantos pixels** a marca terá no vídeo, tem limite (40 a 500 px e até 25% da altura) e um botão **Padrão** volta ao tamanho de fábrica.
+- 🎮 **Discord:** mostra no seu perfil que você está usando o LinceRec (e se está gravando). Dá para desligar nas configurações. Veja o `LEIA-ME_DISCORD.md`.
+- 🦀 **Núcleo em Rust (opcional):** contador de FPS, gravação de janela e captura de áudio ficam bem mais leves. Sem ele, o programa usa Python. Veja o `LEIA-ME_RUST.md`.
+- 🔔 **Aviso de atualização:** o programa avisa quando há uma versão mais nova (e não instala nada sozinho). Veja o `VERSIONING.md`.
 - 🕒 **Sem limite de tempo** por gravação.
 - 💾 Vídeos em **MP4**, salvos em partes, o que reduz a chance de perder tudo se o computador travar.
 - 🔢 Limite de **30 ou 60 FPS** e contador de FPS da gravação na própria janela.
@@ -38,13 +43,14 @@ O LinceRec é um gravador de tela inspirado no Fraps. Ele foi feito para computa
 
 - Windows 10 (versão 1903 ou mais recente) ou Windows 11. A gravação de janelas usa a captura de janelas do próprio Windows.
 - [Python](https://www.python.org/downloads/) 3.9 ou mais recente, com o lançador `py` (só para rodar pelo código ou compilar).
+- [Rust](https://rustup.rs) (opcional, só para compilar o núcleo em Rust).
 
 ## Como usar
 
 ### Opção 1: baixar o programa pronto
 
 1. Baixe o `LinceRec.exe` na página de [Releases](../../releases).
-2. Abra o programa, escolha **O que gravar** e aperte **Gravar** ou o atalho.
+2. Abra o programa, escolha **Gravar** (tela, janela ou só áudio), o **Áudio** e aperte **Gravar** ou o atalho.
 
 ### Opção 2: rodar pelo código
 
@@ -67,6 +73,8 @@ Dê dois cliques no `build.bat`. O programa fica em `dist\LinceRec.exe`.
 ## Limitações conhecidas
 
 - O contador mede os quadros da janela ou da tela escolhida, não o FPS interno do jogo. Em jogos em tela cheia exclusiva ele pode não aparecer por cima do jogo.
+- A **marca d'água** faz o vídeo passar pelo processador antes de ser codificado, então gasta um pouco mais do computador. Para o modo mais leve, desligue-a em Configurações → Marca d'água.
+- O Discord só funciona com o aplicativo de computador aberto e com a `discord_rpc.dll` junto do programa.
 - O contador também gasta um pouco do computador. Em PCs fracos, desligue-o se notar perda de desempenho.
 - Durante a gravação da **tela inteira**, o contador mostra o FPS **gravado**, limitado pelo FPS máximo escolhido.
 - O áudio é gravado separado e juntado ao vídeo ao parar, o que pode levar alguns segundos em gravações longas. Se ainda notar diferença entre som e imagem, use o **Ajuste áudio** (valor positivo atrasa o áudio, negativo adianta).
@@ -87,6 +95,11 @@ Se a gravação falhar, o motivo aparece na janela do programa. O registro compl
 | `janela.py` | Gravação de uma janela específica |
 | `audio.py` | Gravação do som do sistema e do microfone |
 | `contador.py` | Contador de FPS (medidor e overlay) |
+| `nucleo/` | Núcleo em Rust (contador, janela e áudio) |
+| `versao.py`, `marca.py` | Versão e estágios; regras e tamanhos da marca d'água |
+| `configuracoes.py`, `tema.py` | Janela de configurações e visual |
+| `presenca.py`, `discord_rpc.cpp` | Discord Rich Presence (código da DLL em C++) |
+| `marca.png`, `discord_assets/` | Marca d'água padrão e imagens para o Discord |
 | `build.bat` | Gera o `LinceRec.exe` com o PyInstaller |
 | `logo.png` / `logo.ico` | Logo do app e ícone do executável |
 
